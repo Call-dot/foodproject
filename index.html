@@ -20,7 +20,7 @@
         text-align: center;
       }
 
-      h1, h2, p {
+      h1, h2, h3, p {
         font-family: inherit;
       }
 
@@ -29,6 +29,29 @@
         max-height: 50vh;
         height: auto;
         width: auto;
+      }
+
+      footer {
+        margin-top: 60px;
+        padding-bottom: 20px;
+        font-size: 0.9rem;
+        color: #555;
+      }
+
+      footer .copy-toggle {
+        cursor: pointer;
+        user-select: none;
+        border-bottom: 1px dotted #555;
+      }
+
+      footer .copy-details {
+        display: none;
+        margin-top: 6px;
+        font-size: 0.8rem;
+      }
+
+      footer .copy-details.open {
+        display: block;
       }
     </style>
   </head>
@@ -39,6 +62,25 @@
     <h2>About:</h2>
     <p>Cup Noodles are instant noodles. They are unhealthy because they have lots of sodium, refined carbohydrates and saturated fat. Of course, eating it is okay, but always eating it can lead to a poor diet and may lead to health risks. They use a lot of chemicals and they also use a lot of hydrogenated oils. One serving, which is 74–85 g, can contain <strong>640–730 mg of sodium</strong>!</p>
     <h2>Doritos:</h2>
+    <h3>Why They're Not So Healthy:</h3>
+    <ul>
+      <li>High in salt and fat for a small serving</li>
+      <li>Mostly refined starch and oil, with little protein, fiber, or vitamins</li>
+      <li>Highly processed, with flavor enhancers, colors, and additives</li>
+      <li>Easy to overeat because of the strong flavor and crunch</li>
+    </ul>
     <img src="images/Chips.jpg" alt="Doritos Image">
+    <footer>
+      <p class="copy-toggle" id="copyToggle">&copy;&nbsp;2026 Callum Fong</p>
+      <p class="copy-details" id="copyDetails">All rights reserved.</p>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById("copyToggle");
+      const details = document.getElementById("copyDetails");
+      toggle.addEventListener("click", () => {
+        details.classList.toggle("open");
+      });
+    </script>
   </body>
 </html>
