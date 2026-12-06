@@ -20,15 +20,32 @@
         padding: 20px;
         box-sizing: border-box;
         text-align: center;
-        background: linear-gradient(135deg, #fff7ed, #ffe3d1);
-        color: #333;
+        background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 60%, #a5d6a7 100%);
+        color: #1b3a1f;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Leaves drifting in the background */
+      .leaf {
+        position: fixed;
+        top: -40px;
+        font-size: 1.6rem;
+        opacity: 0.7;
+        pointer-events: none;
+        animation: fall linear infinite;
+      }
+
+      @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
       }
 
       .code {
         font-size: 9rem;
         font-weight: 700;
         line-height: 1;
-        background: linear-gradient(90deg, #e8590c, #ff922b);
+        background: linear-gradient(90deg, #2e7d32, #7cb342);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -43,31 +60,78 @@
       h1 {
         font-size: 1.8rem;
         margin: 10px 0;
+        color: #1b3a1f;
       }
 
       p {
-        color: #666;
+        color: #4f6b52;
         margin-bottom: 24px;
       }
 
       a.button {
         text-decoration: none;
         padding: 12px 22px;
-        border-radius: 10px;
-        background: #e8590c;
+        border-radius: 999px;
+        background: #2e7d32;
         color: #fff;
         font-weight: 700;
         transition: transform 0.2s ease, background 0.2s ease;
       }
 
       a.button:hover {
-        background: #d9480f;
+        background: #1b5e20;
         transform: scale(1.05);
+      }
+
+      footer {
+        margin-top: 60px;
+        padding-bottom: 20px;
+        font-size: 0.9rem;
+        color: #4f6b52;
+      }
+
+      footer .copy-toggle {
+        cursor: pointer;
+        user-select: none;
+        border-bottom: 1px dotted #4f6b52;
+        margin-bottom: 0;
+      }
+
+      footer .copy-details {
+        display: none;
+        margin-top: 6px;
+        font-size: 0.8rem;
+        margin-bottom: 0;
+      }
+
+      footer .copy-details.open {
+        display: block;
       }
     </style>
   </head>
   <body>
+    <span class="leaf" style="left: 10%; animation-duration: 12s; animation-delay: 0s;">🍃</span>
+    <span class="leaf" style="left: 30%; animation-duration: 15s; animation-delay: 4s;">🍂</span>
+    <span class="leaf" style="left: 55%; animation-duration: 11s; animation-delay: 2s;">🍃</span>
+    <span class="leaf" style="left: 75%; animation-duration: 14s; animation-delay: 6s;">🍂</span>
+    <span class="leaf" style="left: 90%; animation-duration: 13s; animation-delay: 1s;">🍃</span>
+
     <div class="code">404</div>
     <h1>Oops! Page Not Found</h1>
+    <p>I don't know what you are looking for because there's only one single page, but it's not this. Let's get you back on track.</p>
+    <a class="button" href="https://call-dot.github.io/foodproject/">Go back home</a>
+
+    <footer>
+      <p class="copy-toggle" id="copyToggle">&copy;&nbsp;2026 Callum Fong</p>
+      <p class="copy-details" id="copyDetails">All rights reserved.</p>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById("copyToggle");
+      const details = document.getElementById("copyDetails");
+      toggle.addEventListener("click", () => {
+        details.classList.toggle("open");
+      });
+    </script>
   </body>
 </html>
