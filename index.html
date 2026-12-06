@@ -18,6 +18,7 @@
         align-items: center;
         justify-content: center;
         text-align: center;
+        cursor: none;
       }
 
       h1, h2, h3, p {
@@ -54,14 +55,14 @@
         display: block;
       }
 
-            #loader {
+      #loader {
         position: fixed;
         inset: 0;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        background: #fff;
+        background: #f1f8e9;
         z-index: 1000;
         transition: opacity 0.4s ease;
       }
@@ -74,7 +75,7 @@
       .spinner {
         width: 48px;
         height: 48px;
-        border: 5px solid #eee;
+        border: 5px solid #e0e0e0;
         border-top-color: #2e7d32;
         border-radius: 50%;
         animation: spin 0.9s linear infinite;
@@ -86,37 +87,36 @@
 
       #loader p {
         margin-top: 14px;
-        color: #555;
+        color: #1b5e20;
       }
-    body {
-  cursor: none;
-}
 
-#cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 32px;
-  height: 32px;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-}
+      #cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 32px;
+        height: 32px;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+      }
 
-#cursor img {
-  width: 100%;
-  height: 100%;
-}
-      </style>
+      #cursor img {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+      }
+    </style>
   </head>
   <body>
+    <div id="cursor"><img src="images/cursor.gif" alt=""></div>
+
     <div id="loader">
       <div class="spinner"></div>
       <p id="loaderText">Please wait, loading the images and font... 2026 Callum Fong. All rights reserved.</p>
     </div>
 
-<div id="cursor"><img src="images/cursor.gif" alt=""></div>
-    
     <h1>5b. Pantry Peek: Ingredients</h1>
     <h2>Cup Noodle:</h2>
     <img src="images/CupNoodle.webp" alt="Cup Noodle Image">
@@ -124,14 +124,14 @@
     <p>Cup Noodles are instant noodles. They are unhealthy because they have lots of sodium, refined carbohydrates and saturated fat. Of course, eating it is okay, but always eating it can lead to a poor diet and may lead to health risks. They use a lot of chemicals and they also use a lot of hydrogenated oils. One serving, which is 74–85 g, can contain <strong>640–730 mg of sodium</strong>!</p>
     <h2>Doritos:</h2>
     <h3>Why They're Not So Healthy:</h3>
-<p>They add a lot of refined corn, unhealthy oils, and lots of flavorings into the chip. It also has less nutrition, which makes you want to eat more of the chip. However, there are <strong>minor benefits</strong>, like the ingredients have whole grain corn.</p>
+    <p>They add a lot of refined corn, unhealthy oils, and lots of flavorings into the chip. It also has less nutrition, which makes you want to eat more of the chip. However, there are <strong>minor benefits</strong>, like the ingredients have whole grain corn.</p>
     <img src="images/Chips.jpg" alt="Doritos Image">
 
-    
-  <h2>Seed Oil:</h2>  
-        <img src="images/SeedOil.jpg" alt="Seed Oil Image">
-    
+    <h2>Seed Oil:</h2>
+    <img src="images/SeedOil.jpg" alt="Seed Oil Image">
+
     <p>The oil is highly refined, and they are mostly there in highly processed products. It is full of Omega-6, which is bad and can cause inflammation</p>
+
     <footer>
       <p class="copy-toggle" id="copyToggle">&copy;&nbsp;2026 Callum Fong</p>
       <p class="copy-details" id="copyDetails">All rights reserved.</p>
@@ -143,6 +143,7 @@
       toggle.addEventListener("click", () => {
         details.classList.toggle("open");
       });
+
       const loader = document.getElementById("loader");
       const loaderText = document.getElementById("loaderText");
       const startTime = Date.now();
@@ -170,14 +171,14 @@
         const wait = Math.max(0, 600 - (Date.now() - startTime));
         setTimeout(() => loader.classList.add("hide"), wait);
       });
-      
+
       setTimeout(() => loader.classList.add("hide"), 10000);
 
-      const Cursor = document.getElementById("cursor");
-document.addEventListener("mousemove", e => {
-  Cursor.style.left = e.clientX + "px";
-  Cursor.style.top = e.clientY + "px";
-});
+      const cursor = document.getElementById("cursor");
+      document.addEventListener("mousemove", e => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      });
     </script>
   </body>
 </html>
