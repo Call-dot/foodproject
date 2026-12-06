@@ -150,8 +150,7 @@
         const wait = Math.max(0, 600 - (Date.now() - startTime));
         setTimeout(() => loader.classList.add("hide"), wait);
       });
-
-      // Safety net: hide after 10 seconds no matter what
+      
       setTimeout(() => loader.classList.add("hide"), 10000);
     </script>
   </body>
